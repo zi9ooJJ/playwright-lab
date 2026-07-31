@@ -42,7 +42,7 @@ test('First Name을 입력하지 않고 Continue를 누르면 에러 메세지�
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="lastName"]').fill('Kim');
+  await page.locator('[data-test="lastName"]').fill('Doe');
   await page.locator('[data-test="postalCode"]').fill('12345');
   await page.locator('[data-test="continue"]').click();
 
@@ -57,7 +57,7 @@ test('Last Name을 입력하지 않고 Continue를 누르면 에러 메세지가
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="firstName"]').fill('Jisoo');
+  await page.locator('[data-test="firstName"]').fill('Jane');
   await page.locator('[data-test="postalCode"]').fill('12345');
   await page.locator('[data-test="continue"]').click();
 
@@ -72,8 +72,8 @@ test('Zip/Postal Code를 입력하지 않고 Continue를 누르면 에러 메세
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="firstName"]').fill('Jisoo');
-  await page.locator('[data-test="lastName"]').fill('Kim');
+  await page.locator('[data-test="firstName"]').fill('Jane');
+  await page.locator('[data-test="lastName"]').fill('Doe');
   await page.locator('[data-test="continue"]').click();
 
   await expect(page.locator('[data-test="error"]')).toHaveText(
@@ -87,8 +87,8 @@ test('배송정보를 모두 입력하고 Continue를 누르면 주문 확인 �
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="firstName"]').fill('Jisoo');
-  await page.locator('[data-test="lastName"]').fill('Kim');
+  await page.locator('[data-test="firstName"]').fill('Jane');
+  await page.locator('[data-test="lastName"]').fill('Doe');
   await page.locator('[data-test="postalCode"]').fill('12345');
   await page.locator('[data-test="continue"]').click();
 
@@ -101,8 +101,8 @@ test('주문 확인 화면에서 담은 상품과 가격 정보를 확인할 수
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="firstName"]').fill('Jisoo');
-  await page.locator('[data-test="lastName"]').fill('Kim');
+  await page.locator('[data-test="firstName"]').fill('Jane');
+  await page.locator('[data-test="lastName"]').fill('Doe');
   await page.locator('[data-test="postalCode"]').fill('12345');
   await page.locator('[data-test="continue"]').click();
   await page.waitForURL('**/checkout-step-two.html');
@@ -134,8 +134,8 @@ test('주문 확인 화면에서 Cancel 버튼을 누르면 주문이 취소되�
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="firstName"]').fill('Jisoo');
-  await page.locator('[data-test="lastName"]').fill('Kim');
+  await page.locator('[data-test="firstName"]').fill('Jane');
+  await page.locator('[data-test="lastName"]').fill('Doe');
   await page.locator('[data-test="postalCode"]').fill('12345');
   await page.locator('[data-test="continue"]').click();
   await page.waitForURL('**/checkout-step-two.html');
@@ -154,8 +154,8 @@ test('Finish 버튼을 누르면 주문 완료 안내와 Back Home / Generate PD
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="firstName"]').fill('Jisoo');
-  await page.locator('[data-test="lastName"]').fill('Kim');
+  await page.locator('[data-test="firstName"]').fill('Jane');
+  await page.locator('[data-test="lastName"]').fill('Doe');
   await page.locator('[data-test="postalCode"]').fill('12345');
   await page.locator('[data-test="continue"]').click();
   await page.waitForURL('**/checkout-step-two.html');
@@ -176,8 +176,8 @@ test('Back Home 버튼을 누르면 상품 목록 화면으로 이동한다', as
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="firstName"]').fill('Jisoo');
-  await page.locator('[data-test="lastName"]').fill('Kim');
+  await page.locator('[data-test="firstName"]').fill('Jane');
+  await page.locator('[data-test="lastName"]').fill('Doe');
   await page.locator('[data-test="postalCode"]').fill('12345');
   await page.locator('[data-test="continue"]').click();
   await page.waitForURL('**/checkout-step-two.html');
@@ -196,8 +196,8 @@ test('Generate PDF order 버튼을 누르면 주문내역 PDF 파일이 다운�
   await page.locator('[data-test="checkout"]').click();
   await page.waitForURL('**/checkout-step-one.html');
 
-  await page.locator('[data-test="firstName"]').fill('Jisoo');
-  await page.locator('[data-test="lastName"]').fill('Kim');
+  await page.locator('[data-test="firstName"]').fill('Jane');
+  await page.locator('[data-test="lastName"]').fill('Doe');
   await page.locator('[data-test="postalCode"]').fill('12345');
   await page.locator('[data-test="continue"]').click();
   await page.waitForURL('**/checkout-step-two.html');
