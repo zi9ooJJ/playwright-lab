@@ -1,18 +1,22 @@
 import { test, expect } from '@playwright/test';
+import { InventoryPage } from './pages/InventoryPage';
+import { CartPage } from './pages/CartPage';
 
 test.use({ storageState: 'playwright/.auth/user.json' });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/inventory.html');
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('[data-test="shopping-cart-link"]').click();
+  const inventoryPage = new InventoryPage(page);
+  await inventoryPage.goto();
+  await inventoryPage.addToCart('sauce-labs-backpack');
+  await inventoryPage.goToCart();
   await page.waitForURL('**/cart.html');
 });
 
 test('Continue Shopping 버튼을 누르면 상품 목록 페이지로 이동한다', async ({
   page,
 }) => {
-  await page.locator('[data-test="continue-shopping"]').click();
+  const cartPage = new CartPage(page);
+  await cartPage.clickContinue();
 
   await expect(page).toHaveURL(/inventory\.html/);
 });
@@ -112,16 +116,24 @@ test('주문 확인 화면에서 담은 상품과 가격 정보를 확인할 수
   );
 
   const itemPrice = parseFloat(
-    (await page.locator('[data-test="inventory-item-price"]').innerText()).replace('$', ''),
+    (
+      await page.locator('[data-test="inventory-item-price"]').innerText()
+    ).replace('$', ''),
   );
   const subtotal = parseFloat(
-    (await page.locator('[data-test="subtotal-label"]').innerText()).match(/[\d.]+/)![0],
+    (await page.locator('[data-test="subtotal-label"]').innerText()).match(
+      /[\d.]+/,
+    )![0],
   );
   const tax = parseFloat(
-    (await page.locator('[data-test="tax-label"]').innerText()).match(/[\d.]+/)![0],
+    (await page.locator('[data-test="tax-label"]').innerText()).match(
+      /[\d.]+/,
+    )![0],
   );
   const total = parseFloat(
-    (await page.locator('[data-test="total-label"]').innerText()).match(/[\d.]+/)![0],
+    (await page.locator('[data-test="total-label"]').innerText()).match(
+      /[\d.]+/,
+    )![0],
   );
 
   expect(subtotal).toBeCloseTo(itemPrice, 2);

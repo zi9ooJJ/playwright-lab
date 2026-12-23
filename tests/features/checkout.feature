@@ -1,5 +1,5 @@
 # 이 파일은 문서(참고용) Gherkin이며, 별도 BDD 러너로 실행되지 않는다.
-# 실제 구현/실행은 tests/checkout.spec.ts (예정)가 담당한다.
+# 실제 구현/실행은 tests/checkout.spec.ts가 담당한다.
 
 Feature: 장바구니 및 체크아웃 플로우
 
